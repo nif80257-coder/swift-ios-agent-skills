@@ -4,7 +4,7 @@
 [Agent Skills](https://agentskills.io): كل مهارة مجلد فيه `SKILL.md` بترويسة
 `name` و`description`، وملفات مراجع اختيارية داخل `references/` أو `reference/`.
 
-المجموع: **98 مهارة**.
+المجموع: **100 مهارة**.
 
 ## التركيب
 
@@ -105,6 +105,8 @@
 | `device-interaction` | التحقّق من سلوك التطبيق على الجهاز/المحاكي: لقطات، UI hierarchy، ولمسات |
 | `audit-xcode-security-settings` | تدقيق إعدادات أمان Xcode تدريجياً: تحذيرات المترجم، static analyzer، وEnhanced Security |
 | `uikit-app-modernization` | تحديث تطبيقات UIKit للنوافذ المتعددة: دورة حياة الـscene، `UIScreen`، والمساحات الآمنة |
+| `best-in-class-ios-skill` | جودة تطبيق iOS من الطراز الأول: المسار الحقيقي للمهمة، التنقّل، الإتاحة، الاستجابة، التكاملات، والتحقّق |
+| `apple-app-intents` | App Intents وApp Entities وApp Schemas وSiri AI وSpotlight، مع مثال SwiftUI كامل (FieldNotes) ومراجع عن الاختبار والإصدار |
 
 ### التصميم والأدوات
 | المهارة | الغرض |
@@ -190,6 +192,12 @@ mkdir -p .claude && cp -R .claude/skills /path/to/project/.claude/
   لم تُضَف `coordinator` و`parallel-goal-fleet` لأنها تعمل على herdr/t3/orca داخل تيرمينال.
 - `fast-anything` — من [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)، MIT
   (`LICENSE` مرفق). الأدوات نفسها (npm/cargo + سلسلة Rust) لا تعمل على الجهاز؛ النصيحة مفيدة كمنهج فقط.
+- `best-in-class-ios-skill` — من
+  [sahilsatralkar/best-in-class-ios-skill](https://github.com/sahilsatralkar/best-in-class-ios-skill)،
+  MIT (`LICENSE` مرفق)؛ مستوحاة من كتاب Jordan Morgan ولا تنسخ نصّه.
+- `apple-app-intents` — من
+  [Sdefendre/apple-app-intents-skill](https://github.com/Sdefendre/apple-app-intents-skill)، MIT
+  (`LICENSE` مرفق، v0.2.0). مثال FieldNotes و`scripts/doctor.py` يحتاجان macOS/Xcode وبايثون، فلا يعملان على الجهاز.
 
 ### العمل والتحقّق
 
