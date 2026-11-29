@@ -4,7 +4,7 @@
 [Agent Skills](https://agentskills.io): كل مهارة مجلد فيه `SKILL.md` بترويسة
 `name` و`description`، وملفات مراجع اختيارية داخل `references/` أو `reference/`.
 
-المجموع: **85 مهارة**.
+المجموع: **89 مهارة**.
 
 ## التركيب
 
@@ -173,4 +173,24 @@ mkdir -p .claude && cp -R .claude/skills /path/to/project/.claude/
   [superagents-lab/xcode27-skills](https://github.com/superagents-lab/xcode27-skills)؛
   المستودع بلا ملف ترخيص، والمحتوى منشور للاستخدام العام (راجع README قبل إعادة التوزيع).
 
+### العمل والتحقّق
+
+| المهارة | الغرض |
+|---|---|
+| `test-driven-development` | اختبار يفشل أولًا، ثم كود يمرّره، ثم تنقية — وقائمة التبريرات المرفوضة |
+| `systematic-debugging` | أربع مراحل للسبب الجذري قبل أي إصلاح، بدل التخمين |
+| `verification-before-completion` | لا ادّعاء بأن شيئاً أُصلح بلا مخرَج أمر يُثبته |
+| `requesting-code-review` | مراجعة الكود قبل التسليم، مرتّبة بالأولوية |
+
+هذه الأربع من [obra/superpowers](https://github.com/obra/superpowers) بترخيص MIT
+(جيسي فنسنت وPrime Radiant)، وهي منقولة بلا تعديل؛ انظر `superpowers-NOTICE.md`
+داخل `.claude/skills/` لنصّ الإسناد وطريق التحديث.
+
 هذا الفهرس هو نسخة تجميعية للاستخدام الشخصي، وليس إصداراً رسمياً من أي من المصادر أعلاه.
+
+
+## Delivering a build (the rule that applies to every project here)
+
+When a skill's project produces an iOS build, the build is handed over as the install page
+(`https://build.milq.ai/install/<id>`) **and** the direct `.ipa` file (`<link>/app.ipa`), each quoted
+only after it was checked with `curl -sIL` (`200`) and its `bundle-version` matched the build.
