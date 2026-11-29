@@ -4,7 +4,7 @@
 [Agent Skills](https://agentskills.io): كل مهارة مجلد فيه `SKILL.md` بترويسة
 `name` و`description`، وملفات مراجع اختيارية داخل `references/` أو `reference/`.
 
-المجموع: **89 مهارة**.
+المجموع: **98 مهارة**.
 
 ## التركيب
 
@@ -117,6 +117,18 @@
 | `find-skills` | البحث عن مهارات قابلة للتثبيت عند الحاجة لوظيفة جديدة |
 | `writing-for-interfaces` | صياغة نصوص الواجهة: رسائل الأخطاء، الأزرار، الحالات الفارغة، والتنبيهات |
 
+### Copybook — نصائح وحدود لعمّال الشيفرة
+| المهارة | الغرض |
+|---|---|
+| `copybook` | 127 نصيحة: اختيار الطريقة للموقف (خطة، مراجعة، تسليم، تجربة، إعداد) وبوابة «هل انتهى فعلاً» |
+| `codebase-tips` | قواعد `AGENTS.md`، حدود النطاق، حلقة إصلاح الخطأ، خريطة المستودع، الأذونات، والمخططات |
+| `review-tips` | مراجعة الكود والاتجاه، أبطأ 5 مواضع أداءً، فحص أخطاء واجهة المحاكي، ومراجعة الخطة |
+| `design-tips` | كل حالات الواجهة، ضغط المكوّن، إزالة مظهر الـAI، مصادر مرجعية، والحركة |
+| `writing-tips` | قواعد أورويل، إعادة كتابة README، فريق المحتوى، وملخّص المهمة |
+| `launch-tips` | فحص ما قبل الإطلاق، فهرسة Google، أمان الخادم، واختبار بشري سريع |
+| `long-run-tips` | المهام الطويلة: `HANDOFF.md`، لوحة التقدّم، أدوار الوكلاء، وتقرير قبل التوقّف |
+| `model-tips` | استهلاك النموذج والحدود: العادات المكلفة، اختيار النموذج، والسياق المؤقت |
+
 ## التركيب في مشروع
 
 ```sh
@@ -172,6 +184,12 @@ mkdir -p .claude && cp -R .claude/skills /path/to/project/.claude/
   `audit-xcode-security-settings`, `uikit-app-modernization` — من
   [superagents-lab/xcode27-skills](https://github.com/superagents-lab/xcode27-skills)؛
   المستودع بلا ملف ترخيص، والمحتوى منشور للاستخدام العام (راجع README قبل إعادة التوزيع).
+- `copybook`, `codebase-tips`, `review-tips`, `design-tips`, `writing-tips`, `launch-tips`,
+  `long-run-tips`, `model-tips` — من
+  [Heyvhuang/copybook-skills](https://github.com/Heyvhuang/copybook-skills)، MIT (`LICENSE` مرفق).
+  لم تُضَف `coordinator` و`parallel-goal-fleet` لأنها تعمل على herdr/t3/orca داخل تيرمينال.
+- `fast-anything` — من [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)، MIT
+  (`LICENSE` مرفق). الأدوات نفسها (npm/cargo + سلسلة Rust) لا تعمل على الجهاز؛ النصيحة مفيدة كمنهج فقط.
 
 ### العمل والتحقّق
 
