@@ -2,10 +2,16 @@ name: Unpack incoming skills
 
 # A chat on the phone can download a .zip but cannot open it: nothing on the device
 # runs unzip, and the build machine that could is not always reachable. This workflow
-# unpacks every archive dropped in incoming/ into .claude/skills/ and commits the
-# result, so the files arrive in the project on the next pull. It is started by the
-# push that brings the archives, and its own commit does not touch incoming/, so it
-# never runs on itself.
+# unpacks every archive dropped in incoming/ and commits the result, so the files
+# arrive in the project on the next pull.
+#
+# Each archive is unpacked into its own folder — incoming-unpacked/<archive name> —
+# and never straight into .claude/skills/. Archives that carry a bare SKILL.md at their
+# top level would otherwise overwrite one another and only the last one would survive.
+# Naming each folder after the skill it holds is a separate, deliberate step.
+#
+# It is started by the push that brings the archives, and its own commit does not touch
+# incoming/, so it never runs on itself.
 
 on:
   push:
@@ -26,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack every archive into .claude/skills
+      - name: Unpack each archive into a folder of its own
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -35,23 +41,32 @@ jobs:
             echo "No archive in incoming/." >&2
             exit 1
           fi
+          rm -rf incoming-unpacked
           for archive in "${archives[@]}"; do
-            echo "== $archive"
-            unzip -o -q "$archive" -d .claude/skills -x '__MACOSX/*' '*.DS_Store'
+            name="$(basename "$archive" .zip)"
+            echo "== $archive -> incoming-unpacked/$name"
+            mkdir -p "incoming-unpacked/$name"
+            unzip -o -q "$archive" -d "incoming-unpacked/$name" -x '__MACOSX/*' '*.DS_Store'
           done
-          echo "Skill folders now: $(ls -1 .claude/skills | wc -l)"
-          find .claude/skills -name SKILL.md | sort | tail -20
 
-      - name: Drop the archives and commit the result
+      - name: Report what arrived
+        run: |
+          find incoming-unpacked -name SKILL.md | sort
+          echo "---"
+          for manifest in $(find incoming-unpacked -name SKILL.md); do
+            echo "== $manifest"
+            sed -n '1,6p' "$manifest"
+          done
+
+      - name: Commit the unpacked folders
         run: |
           set -euo pipefail
-          rm -rf incoming
           git config user.name "skill-import"
           git config user.email "skill-import@users.noreply.github.com"
-          git add -A .claude/skills incoming
+          git add -A incoming-unpacked
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
           fi
-          git commit -m "Unpack the incoming skill archives"
+          git commit -m "Unpack the incoming skill archives into folders of their own"
           git push
