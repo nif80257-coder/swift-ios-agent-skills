@@ -1,0 +1,57 @@
+name: Unpack incoming skills
+
+# A chat on the phone can download a .zip but cannot open it: nothing on the device
+# runs unzip, and the build machine that could is not always reachable. This workflow
+# unpacks every archive dropped in incoming/ into .claude/skills/ and commits the
+# result, so the files arrive in the project on the next pull. It is started by the
+# push that brings the archives, and its own commit does not touch incoming/, so it
+# never runs on itself.
+
+on:
+  push:
+    paths:
+      - "incoming/**.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-incoming-skills
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack every archive into .claude/skills
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          archives=(incoming/*.zip)
+          if [ ${#archives[@]} -eq 0 ]; then
+            echo "No archive in incoming/." >&2
+            exit 1
+          fi
+          for archive in "${archives[@]}"; do
+            echo "== $archive"
+            unzip -o -q "$archive" -d .claude/skills -x '__MACOSX/*' '*.DS_Store'
+          done
+          echo "Skill folders now: $(ls -1 .claude/skills | wc -l)"
+          find .claude/skills -name SKILL.md | sort | tail -20
+
+      - name: Drop the archives and commit the result
+        run: |
+          set -euo pipefail
+          rm -rf incoming
+          git config user.name "skill-import"
+          git config user.email "skill-import@users.noreply.github.com"
+          git add -A .claude/skills incoming
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "Unpack the incoming skill archives"
+          git push
